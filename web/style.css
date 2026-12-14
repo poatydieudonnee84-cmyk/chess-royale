@@ -162,6 +162,8 @@ h1 em { color: var(--accent); font-family: Georgia, "Times New Roman", serif; fo
 .pause-dialog .button-stack { max-width: none; margin-top: 22px; }
 .pause-dialog .text-button { justify-self: start; }
 .footer { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .07em; }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--accent); }
 
 @media (max-width: 760px) {
   .app-shell { width: min(100% - 32px, 560px); }

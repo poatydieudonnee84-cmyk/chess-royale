@@ -2,7 +2,9 @@
 
 Chess Royale est une application de bureau en C avec Raylib. Le jeu reprend le périmètre simplifié du cahier des charges : plateau 8 × 8, sans roi ni pion, avec une tour, un cavalier, un fou et une reine par camp. Les blancs commencent en rangée 1 (A1 à D1) et les noirs en rangée 8 (A8 à D8).
 
-Une version jouable dans le navigateur se trouve dans [`web/`](web/). Elle reprend les règles et modes du jeu de bureau, avec une sauvegarde dans le stockage local du navigateur.
+**Jouer en ligne :** [Chess Royale sur GitHub Pages](https://poatydieudonnee84-cmyk.github.io/chess-royale/).
+
+La version navigateur se trouve dans [`web/`](web/) et reprend les règles et modes du jeu de bureau, avec une sauvegarde dans le stockage local du navigateur.
 
 ## Fonctionnalités
 
