@@ -1,0 +1,4 @@
+build/
+build-*/
+chess-royale-save.txt
+chess-royale-test-save.tmp

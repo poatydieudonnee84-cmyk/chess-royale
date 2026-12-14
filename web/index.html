@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a33">
+    <meta name="description" content="Jouez à Chess Royale, un jeu d'échecs simplifié dans votre navigateur.">
+    <title>Chess Royale — Jeu d'échecs</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body data-theme="royal-blue">
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" data-action="home" aria-label="Chess Royale, accueil">
+          <span class="brand-mark" aria-hidden="true">CR</span>
+          <span>CHESS <b>ROYALE</b></span>
+        </a>
+        <span class="topbar-note">UN JEU D'ÉCHECS SIMPLIFIÉ</span>
+      </header>
+
+      <section class="screen home-screen" data-screen="home">
+        <div class="home-copy">
+          <p class="eyebrow">STRATÉGIE · 8 × 8 · 2 MODES</p>
+          <h1>La partie<br>commence <em>ici.</em></h1>
+          <p class="intro">
+            Quatre pièces, un plateau et une règle simple : capture toutes les pièces adverses.
+            Joue à deux ou défie l'ordinateur.
+          </p>
+          <div class="button-stack">
+            <button class="button button-primary" type="button" data-action="new-game">Nouvelle partie <span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" type="button" data-action="open-themes">Choisir un thème</button>
+            <button class="button button-secondary" type="button" data-action="load-game">Reprendre la sauvegarde</button>
+          </div>
+          <p class="feedback" data-feedback role="status" aria-live="polite"></p>
+          <p class="fine-print">Sauvegarde conservée dans ce navigateur.</p>
+        </div>
+        <div class="hero-board" aria-hidden="true">
+          <div class="hero-board-caption"><span>CHESS ROYALE</span><span>01 / 05</span></div>
+          <div class="mini-board">
+            <span class="mini-piece black">T</span><span class="mini-piece black">C</span>
+            <span class="mini-piece black">F</span><span class="mini-piece black">D</span>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <span class="mini-piece white">T</span><span class="mini-piece white">C</span>
+            <span class="mini-piece white">F</span><span class="mini-piece white">D</span>
+          </div>
+          <div class="hero-board-caption"><span>TOUR · CAVALIER · FOU · REINE</span><span>8 × 8</span></div>
+          <div class="hero-stamp">JOUEZ<br>VOTRE<br>COUP</div>
+        </div>
+      </section>
+
+      <section class="screen sub-screen" data-screen="mode" hidden>
+        <p class="eyebrow">NOUVELLE PARTIE</p>
+        <h1>Choisis ton <em>adversaire.</em></h1>
+        <p class="intro">Les blancs commencent. Le roi et les pions ne font pas partie de cette variante.</p>
+        <div class="choice-grid">
+          <button class="choice-card" type="button" data-action="start-mode" data-mode="local">
+            <span class="choice-icon" aria-hidden="true">♙</span>
+            <strong>Deux joueurs</strong>
+            <span>À tour de rôle sur le même écran.</span>
+          </button>
+          <button class="choice-card" type="button" data-action="start-mode" data-mode="computer">
+            <span class="choice-icon" aria-hidden="true">✦</span>
+            <strong>Contre l'ordinateur</strong>
+            <span>L'ordinateur joue les noirs et choisit un coup légal.</span>
+          </button>
+        </div>
+        <button class="text-button" type="button" data-action="home">← Retour à l'accueil</button>
+      </section>
+
+      <section class="screen sub-screen" data-screen="themes" hidden>
+        <p class="eyebrow">PERSONNALISATION</p>
+        <h1>Choisis ton <em>ambiance.</em></h1>
+        <p class="intro">Le thème s'applique au plateau et à l'interface.</p>
+        <div class="theme-grid">
+          <button class="theme-card" type="button" data-action="theme" data-theme-choice="royal-blue">
+            <span class="theme-swatches royal-swatches"><i></i><i></i><i></i></span>
+            <strong>Royal Blue</strong><span>Bleu profond &amp; or</span>
+          </button>
+          <button class="theme-card" type="button" data-action="theme" data-theme-choice="emerald">
+            <span class="theme-swatches emerald-swatches"><i></i><i></i><i></i></span>
+            <strong>Emerald</strong><span>Émeraude &amp; beige</span>
+          </button>
+          <button class="theme-card" type="button" data-action="theme" data-theme-choice="classic">
+            <span class="theme-swatches classic-swatches"><i></i><i></i><i></i></span>
+            <strong>Classic</strong><span>Blanc &amp; marron</span>
+          </button>
+          <button class="theme-card" type="button" data-action="theme" data-theme-choice="lavender">
+            <span class="theme-swatches lavender-swatches"><i></i><i></i><i></i></span>
+            <strong>Lavender</strong><span>Violet &amp; blanc</span>
+          </button>
+          <button class="theme-card" type="button" data-action="theme" data-theme-choice="black-edition">
+            <span class="theme-swatches black-swatches"><i></i><i></i><i></i></span>
+            <strong>Black Edition</strong><span>Noir &amp; argent</span>
+          </button>
+        </div>
+        <button class="text-button" type="button" data-action="back">← Retour</button>
+      </section>
+
+      <section class="screen game-screen" data-screen="game" hidden>
+        <div class="game-topline">
+          <div>
+            <p class="eyebrow" data-mode-label>PARTIE LOCALE</p>
+            <h1>Chess <em>Royale.</em></h1>
+          </div>
+          <button class="button button-secondary compact-button" type="button" data-action="pause">Pause <span aria-hidden="true">Ⅱ</span></button>
+        </div>
+        <div class="game-layout">
+          <div class="board-wrap">
+            <div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div class="board" data-board role="grid" aria-label="Échiquier"></div>
+            <div class="file-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+          </div>
+          <aside class="game-info">
+            <p class="eyebrow">ÉTAT DE LA PARTIE</p>
+            <h2 data-turn>Aux blancs de jouer</h2>
+            <p class="turn-note" data-turn-note>Clique une pièce, puis une case légale.</p>
+            <div class="divider"></div>
+            <p class="eyebrow">PIÈCES RESTANTES</p>
+            <div class="piece-count"><span>Blancs</span><strong data-white-count>4 / 4</strong></div>
+            <div class="piece-count"><span>Noirs</span><strong data-black-count>4 / 4</strong></div>
+            <div class="divider"></div>
+            <p class="eyebrow">RÈGLES</p>
+            <p class="rule-copy">Tour, reine, fou et cavalier. Les trajectoires bloquées sont interdites. Capture toutes les pièces adverses pour gagner.</p>
+            <p class="feedback game-feedback" data-feedback role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="pause-backdrop" data-pause hidden>
+        <section class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="eyebrow">CHESS ROYALE</p>
+          <h2 id="pause-title">Partie en pause.</h2>
+          <p>Ta progression est conservée pendant cette session.</p>
+          <div class="button-stack">
+            <button class="button button-primary" type="button" data-action="resume">Continuer</button>
+            <button class="button button-secondary" type="button" data-action="save-game">Sauvegarder sur cet appareil</button>
+            <button class="button button-secondary" type="button" data-action="load-game">Charger la sauvegarde</button>
+            <button class="button button-secondary" type="button" data-action="open-themes">Changer de thème</button>
+            <button class="text-button" type="button" data-action="home">Menu principal</button>
+          </div>
+          <p class="feedback" data-feedback role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <footer class="footer"><span>CHESS ROYALE</span><span>Une création en cours · BTS SIO</span></footer>
+    </main>
+  </body>
+</html>
